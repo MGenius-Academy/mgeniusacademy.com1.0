@@ -28,6 +28,26 @@ export const kangaroo2026State: Row[] = [
 
 export type NoeticRow = { team: string; name: string; score: string; award: string };
 
+export const noeticFall2026: NoeticRow[] = [
+  { team: "Grade 2", name: "Quentin O", score: "—", award: "Team Winner · National Honor Roll" },
+  { team: "Grade 2", name: "Matthew E", score: "—", award: "Honorable Mention" },
+  { team: "Grade 2", name: "Bella T", score: "—", award: "Honorable Mention" },
+  { team: "Grade 2", name: "Leona K", score: "—", award: "Honorable Mention" },
+  { team: "Grade 2", name: "Zhuoyun R", score: "—", award: "Honorable Mention" },
+  { team: "Grade 3", name: "Qilin Y", score: "—", award: "Team Winner · National Honor Roll" },
+  { team: "Grade 3", name: "Darren X", score: "—", award: "National Honor Roll" },
+  { team: "Grade 3", name: "Audrey Y", score: "—", award: "Honorable Mention" },
+  { team: "Grade 4", name: "Olivia S", score: "—", award: "Team Winner · National Honor Roll" },
+  { team: "Grade 4", name: "Wenhao X", score: "—", award: "National Honor Roll" },
+  { team: "Grade 4", name: "Alex C", score: "—", award: "National Honor Roll" },
+  { team: "Grade 4", name: "Ian G", score: "—", award: "Honorable Mention" },
+  { team: "Grade 4", name: "Albert Z", score: "—", award: "Honorable Mention" },
+  { team: "Grade 4", name: "Evelyn Z", score: "—", award: "Honorable Mention" },
+  { team: "Grade 5", name: "Ryder Z", score: "—", award: "Team Winner · National Honor Roll" },
+  { team: "Grade 5", name: "Caelan M", score: "—", award: "Honorable Mention" },
+  { team: "Grade 5", name: "Mason W", score: "—", award: "Honorable Mention" },
+];
+
 export const noetic2026: NoeticRow[] = [
   { team: "Grade 2", name: "Logan X", score: "100", award: "Team Winner · National Honor Roll" },
   { team: "Grade 2", name: "Logan L", score: "—", award: "National Honor Roll" },

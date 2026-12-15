@@ -12,10 +12,6 @@ const groups = [
         src: "/images/home/math-kangaroo-rngrqc1ws4nhkn596uc6tbctf0sbes848fe8r3t8n4.jpg",
         alt: "Math Kangaroo USA",
       },
-      {
-        src: "/images/home/Noetic-rngry7x643g2yvox591iqbq0tdx5zdj1zgevoo4cg0.jpg",
-        alt: "Noetic Learning Math Contest",
-      },
     ],
     href: "/boston-stem/math-awards",
     linkLabel: "View Math Awards",

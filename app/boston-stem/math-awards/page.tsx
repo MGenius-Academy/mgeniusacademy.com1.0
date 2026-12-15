@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, TrophyIcon } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
@@ -26,11 +25,12 @@ export const metadata: Metadata = {
     "MGA students' results in Math Kangaroo USA and the Noetic Learning Math Contest — national and Massachusetts state awards year after year.",
 };
 
-const overallStats = [
-  { value: "43", label: "Math awards in 2026" },
-  { value: "5", label: "Math Kangaroo National #1 finishes, 2025–2026" },
-  { value: "42", label: "Math Kangaroo National Top 20 awards, 2025–2026" },
-  { value: "9", label: "MA State Top 3 awards, 2025–2026" },
+const competitionLinks = [
+  { label: "Boston Makers&Inventors Challenge", href: "/boston-makers-inventors-challenge" },
+  { label: "Invention Convention Worldwide", href: "/icw-awards" },
+  { label: "Math Kangaroo Math Competition", href: "/boston-stem/math-awards/math-kangaroo" },
+  { label: "Noetic Math Competition", href: "/boston-stem/math-awards/noetic" },
+  { label: "AMC Competition", href: "/amc-competition" },
 ];
 
 export default function MathAwardsPage() {
@@ -41,33 +41,6 @@ export default function MathAwardsPage() {
         title="MGA Math Competition Awards & Student Achievements"
         description="In 2026, MGA students earned 3 Math Kangaroo National #1 finishes, 16 National Top 20 awards, and 4 Massachusetts State Top 3 awards, plus 23 awards in the Noetic Learning Math Contest. In 2025, MGA students earned 2 National #1 finishes and 26 National Top 20 awards in Math Kangaroo. Students prepare through structured problem-solving training, competition-specific practice, and steady weekly work in small classes."
       />
-
-      <section className="py-16">
-        <Container>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {overallStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-background p-6 text-center"
-              >
-                <p className="text-3xl font-bold text-primary">{stat.value}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 relative overflow-hidden rounded-3xl">
-            <Image
-              src="/images/home/Noetic-rngry7x643g2yvox591iqbq0tdx5zdj1zgevoo4cg0.jpg"
-              alt="MGA students celebrating Noetic Learning Math Contest awards"
-              width={1600}
-              height={700}
-              className="h-auto w-full object-cover"
-              priority
-            />
-          </div>
-        </Container>
-      </section>
 
       <section className="bg-secondary/40 py-16">
         <Container>
@@ -81,18 +54,15 @@ export default function MathAwardsPage() {
               student recognition lists.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/boston-stem/math-awards/math-kangaroo"
-                className="rounded-full border border-border bg-background px-5 py-2 text-sm font-medium hover:bg-secondary/60"
-              >
-                Math Kangaroo Results
-              </Link>
-              <Link
-                href="/boston-stem/math-awards/noetic"
-                className="rounded-full border border-border bg-background px-5 py-2 text-sm font-medium hover:bg-secondary/60"
-              >
-                Noetic Contest Results
-              </Link>
+              {competitionLinks.map((c) => (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className="rounded-full border border-border bg-background px-5 py-2 text-sm font-medium hover:bg-secondary/60"
+                >
+                  {c.label}
+                </Link>
+              ))}
             </div>
           </div>
 

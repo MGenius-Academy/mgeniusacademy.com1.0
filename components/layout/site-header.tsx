@@ -52,7 +52,13 @@ export function SiteHeader() {
             {mainNav.map((item) =>
               item.children ? (
                 <NavigationMenuItem key={item.label}>
-                  <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+                  <NavigationMenuTrigger
+                    {...(item.linkTrigger && item.href
+                      ? { nativeButton: false, render: <Link href={item.href} /> }
+                      : {})}
+                  >
+                    {item.label}
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-64 gap-1">
                       {item.children.map((child) => (

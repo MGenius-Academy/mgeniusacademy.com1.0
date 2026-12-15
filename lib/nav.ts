@@ -7,6 +7,8 @@ export type NavLink = {
 export type NavItem = {
   label: string;
   href?: string;
+  /** Desktop: clicking the dropdown trigger navigates to `href`. */
+  linkTrigger?: boolean;
   children?: NavLink[];
 };
 
@@ -66,6 +68,8 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Competition&Awards",
+    href: "/boston-stem/math-awards",
+    linkTrigger: true,
     children: [
       {
         label: "Boston Makers&Inventors Challenge",
