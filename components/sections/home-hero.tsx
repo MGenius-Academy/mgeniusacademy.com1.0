@@ -42,9 +42,9 @@ const heroImages: HeroImage[] = [
     href: "/student-project",
   },
   {
-    src: "/images/home/banner-11.jpg",
-    alt: "MGA Noetic Learning Contest awards in Boston",
-    href: "/boston-stem/math-awards",
+    src: "/images/home/hero_noetic_2026fall.png",
+    alt: "Noetic Learning Math Contest 2026 Fall Awards — 41.2% of MGA students on the National Honor Roll, 100% Honorable Mention or higher",
+    href: "/boston-stem/math-awards/noetic",
   },
   {
     src: "/images/home/banner-8-1.jpg",
