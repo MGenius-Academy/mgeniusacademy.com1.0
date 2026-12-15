@@ -5,11 +5,16 @@ import {
   AwardIcon,
   BotIcon,
   Building2Icon,
+  CalendarIcon,
   CarIcon,
+  Gamepad2Icon,
   LightbulbIcon,
+  MapPinIcon,
+  MedalIcon,
   PrinterIcon,
+  SparklesIcon,
+  WrenchIcon,
 } from "lucide-react";
-import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 
@@ -135,6 +140,38 @@ const printAndLaserCutter: AwardItem[] = [
   },
 ];
 
+const tracks2027 = [
+  {
+    name: "Science Olympiad Tournament",
+    icon: MedalIcon,
+    audience: "Open to all students and schools",
+    note: "Three official elementary events. All medals awarded are official Science Olympiad medals.",
+    events: ["Bridge-A-Roni", "Egg Drop", "Ship Shape"],
+  },
+  {
+    name: "BMIC Challenge",
+    icon: Gamepad2Icon,
+    audience: "Open to all students in Grade 8 and below",
+    note: "A just-for-fun track of on-site game events. Players compete for prizes and prize drawings rather than medals.",
+    events: ["Shopping with Robotic Arm", "Focus Racing", "AI Mini Vibe Coding Challenge"],
+  },
+  {
+    name: "MGA Competition",
+    icon: WrenchIcon,
+    audience: "For MGA students",
+    note: "Seven events designed by MGA for MGA students.",
+    events: [
+      "Catapult Showdown",
+      "Robot Parade",
+      "Remote Control Imagination",
+      "Sustainable City Design",
+      "DriveX Design Race Challenge",
+      "3D Design Challenge",
+      "AI Chatbot Robot Challenge",
+    ],
+  },
+];
+
 const galleryImages = Array.from(
   { length: 14 },
   (_, i) => `/images/awards_Makers/awards_Makers${i + 1}.png`,
@@ -143,45 +180,113 @@ const galleryImages = Array.from(
 export default function BostonMakersInventorsChallengePage() {
   return (
     <>
-      <PageHero
-        eyebrow="MGA Competitions"
-        title="Boston Makers & Inventors Challenge"
-        description="The Boston Makers & Inventors Challenge is an inspiring hands-on STEM competition for youth. Integrating digital fabrication like 3D printing and laser cutting with AI, it empowers young innovators to collaborate, build, and solve real-world problems."
-      >
-        <a
-          href="https://www.bostonmic.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline"
-        >
-          Visit Official Site
-          <ArrowUpRightIcon className="size-3.5" aria-hidden />
-        </a>
-      </PageHero>
+      <section className="border-b border-border bg-secondary/50 py-14 sm:py-20">
+        <Container className="max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+            MGA Competitions
+          </p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            Boston Makers &amp; Innovators Challenge 2027
+            <span className="mt-3 block text-2xl font-semibold text-primary sm:text-3xl">
+              Science Olympiad Elementary School Tournament
+            </span>
+          </h1>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+            <li className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
+              <SparklesIcon className="size-3.5" aria-hidden />
+              Tech for Good!
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1">
+              <CalendarIcon className="size-3.5 text-primary" aria-hidden />
+              Saturday, February 27, 2027
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1">
+              <MapPinIcon className="size-3.5 text-primary" aria-hidden />
+              Newton North High School, 457 Walnut St, Newton, MA 02460
+            </li>
+          </ul>
+          <p className="mt-6 text-lg text-muted-foreground text-pretty">
+            The Boston Makers &amp; Innovators Challenge (BMIC) returns on
+            Saturday, February 27, 2027! After a spectacular inaugural year in
+            2026 — more than 150 young competitors, over 300 attendees, and
+            students from 100+ schools — BMIC is back, bigger and more
+            competitive than ever. For 2027, the Challenge has been elevated to
+            an officially recognized Science Olympiad Elementary School
+            Tournament, and all medals awarded are official Science Olympiad
+            medals. Across three tracks — Science Olympiad (three official
+            elementary events open to all students and schools), BMIC
+            Challenge (three on-site game events open to all students in Grade
+            8 and below — a just-for-fun track where players compete for
+            prizes and prize drawings rather than medals), and MGA Competition
+            (seven events designed by MGA for MGA students) — young makers
+            will design, build, code, and race their own creations across
+            science, engineering, 3D design, programming, and AI, and present
+            them to judges from universities, industry, and the community.
+          </p>
+          <a
+            href="https://www.bostonmic.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-6 flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
+            Visit Official Site
+            <ArrowUpRightIcon className="size-3.5" aria-hidden />
+          </a>
+        </Container>
+      </section>
 
       <section className="py-16">
         <Container>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {overallStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-background p-6 text-center"
-              >
-                <p className="text-3xl font-bold text-primary">{stat.value}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+          <div className="overflow-hidden rounded-3xl border border-border">
+            <div className="bg-linear-to-br from-blue-800 via-blue-600 to-sky-500 px-6 py-10 text-center text-white sm:px-10 sm:py-14">
+              <h2 className="text-3xl font-extrabold uppercase italic tracking-tight text-balance sm:text-4xl">
+                Boston Makers &amp; Innovators Challenge 2027
+              </h2>
+              <p className="mt-3 text-lg font-bold uppercase italic tracking-wide text-sky-100 text-balance sm:text-2xl">
+                Science Olympiad Elementary School Tournament
+              </p>
+              <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-blue-800">
+                <SparklesIcon className="size-4" aria-hidden />
+                Tech for Good
+              </span>
+            </div>
 
-          <div className="mt-12 relative overflow-hidden rounded-3xl">
-            <Image
-              src="/images/awards_Makers/awards_Makers_hero.png"
-              alt="Boston Makers & Inventors Challenge"
-              width={2048}
-              height={1203}
-              className="h-auto w-full object-cover"
-              priority
-            />
+            <div className="grid gap-px bg-border lg:grid-cols-3">
+              {tracks2027.map((track) => {
+                const Icon = track.icon;
+                return (
+                  <div key={track.name} className="flex flex-col gap-4 bg-background p-6 sm:p-8">
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon className="size-5" aria-hidden />
+                      </span>
+                      <div>
+                        <h3 className="text-lg font-bold uppercase tracking-tight">
+                          {track.name}
+                        </h3>
+                        <p className="text-xs font-medium text-primary">{track.audience}</p>
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted-foreground">{track.note}</p>
+                    <div>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {track.events.length} events
+                      </p>
+                      <ul className="flex flex-wrap gap-2">
+                        {track.events.map((event) => (
+                          <li
+                            key={event}
+                            className="rounded-full border border-border bg-secondary/40 px-3 py-1 text-sm font-medium"
+                          >
+                            {event}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </Container>
       </section>
@@ -197,6 +302,28 @@ export default function BostonMakersInventorsChallengePage() {
               evaluated by eight judges including Harvard and MIT professors, AI experts, science
               educators, and entrepreneurs.
             </p>
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {overallStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-border bg-background p-6 text-center"
+              >
+                <p className="text-3xl font-bold text-primary">{stat.value}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl">
+            <Image
+              src="/images/awards_Makers/awards_Makers_hero.png"
+              alt="Boston Makers & Inventors Challenge"
+              width={2048}
+              height={1203}
+              className="h-auto w-full object-cover"
+            />
           </div>
 
           <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-10">
