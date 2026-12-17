@@ -14,16 +14,28 @@ import {
 } from "@/components/ui/carousel";
 import { btnOutline, btnPrimary, dotGrid } from "@/components/home/styles";
 import { siteConfig } from "@/lib/site-config";
+import {
+  MathKangarooPrepDialog,
+  mathKangarooPrepPoster,
+} from "@/components/home/math-kangaroo-prep-dialog";
 
 type HeroImage = {
   src: string;
   alt: string;
   href?: string;
+  // Open the Math Kangaroo prep course popup instead of navigating.
+  popup?: boolean;
   // Fill the frame and crop from the bottom, keeping the top of a tall flyer visible.
   cropTop?: boolean;
 };
 
 const heroImages: HeroImage[] = [
+  {
+    src: mathKangarooPrepPoster,
+    alt: "Math Kangaroo Final Prep Course — Grades 1–5, 6 sessions starting January 24, $360, MGenius Academy, Newton, MA",
+    popup: true,
+    cropTop: true,
+  },
   {
     src: "/images/home/nov-day-camp-flyer.png",
     alt: "No School? Let's Build! — MGA STEM Day Camp, Nov 3 & Nov 11, PreK–Grade 4, Newton, MA",
@@ -182,6 +194,7 @@ function HeroCarousel() {
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [popupOpen, setPopupOpen] = useState(false);
 
   useEffect(() => {
     if (!api) return;
@@ -194,10 +207,10 @@ function HeroCarousel() {
   }, [api]);
 
   useEffect(() => {
-    if (!api || isPaused) return;
+    if (!api || isPaused || popupOpen) return;
     const id = setInterval(() => api.scrollNext(), 4500);
     return () => clearInterval(id);
-  }, [api, isPaused]);
+  }, [api, isPaused, popupOpen]);
 
   const current = heroImages[selectedIndex];
 
@@ -240,7 +253,19 @@ function HeroCarousel() {
                       className={image.cropTop ? "object-cover object-top" : "object-contain"}
                       priority={index === 0}
                     />
-                    {image.href ? (
+                    {image.popup ? (
+                      <button
+                        type="button"
+                        onClick={() => setPopupOpen(true)}
+                        aria-label="View Math Kangaroo Final Prep Course details"
+                        className="group absolute inset-0 cursor-pointer"
+                      >
+                        <span className="absolute bottom-4 left-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-semibold text-[#0F172A] shadow-sm backdrop-blur-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-active:translate-y-px">
+                          Click for Details
+                          <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </span>
+                      </button>
+                    ) : image.href ? (
                       <Link
                         href={image.href}
                         className="group absolute bottom-4 left-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-semibold text-[#0F172A] shadow-sm backdrop-blur-sm transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-px"
@@ -280,6 +305,8 @@ function HeroCarousel() {
           </div>
         </div>
       </div>
+
+      <MathKangarooPrepDialog open={popupOpen} onOpenChange={setPopupOpen} />
 
       <div className="mt-8 flex items-center justify-center gap-1">
         {heroImages.map((image, index) => (
